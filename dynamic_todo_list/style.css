@@ -1,0 +1,226 @@
+/*
+    Project : Dynamic To-Do List
+    Name    : Naman
+    Date    : 2026-04-23
+*/
+
+/* === Global Reset & Variables === */
+*, *::before, *::after {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+:root {
+    --primary:   #4f46e5;
+    --danger:    #dc2626;
+    --success:   #16a34a;
+    --warning:   #d97706;
+    --bg:        #f3f4f6;
+    --card:      #ffffff;
+    --text:      #1f2937;
+    --muted:     #6b7280;
+    --radius:    10px;
+    --shadow:    0 2px 12px rgba(0,0,0,0.09);
+}
+
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    min-height: 100vh;
+    padding: 40px 16px;
+}
+
+/* === Container === */
+.container {
+    max-width: 600px;
+    margin: 0 auto;
+    background: var(--card);
+    border-radius: var(--radius);
+    box-shadow: var(--shadow);
+    padding: 32px 28px;
+}
+
+h1 {
+    font-size: 1.8rem;
+    color: var(--primary);
+    margin-bottom: 8px;
+}
+
+.description {
+    color: var(--muted);
+    font-size: 0.92rem;
+    margin-bottom: 20px;
+    line-height: 1.5;
+}
+
+/* === Counter Bar === */
+.counter {
+    display: flex;
+    gap: 10px;
+    margin-bottom: 20px;
+    flex-wrap: wrap;
+}
+
+.counter span {
+    padding: 5px 14px;
+    border-radius: 20px;
+    font-size: 0.83rem;
+    font-weight: 600;
+}
+
+#total-count   { background: #dbeafe; color: #1d4ed8; }
+#pending-count { background: #ffedd5; color: #c2410c; }
+#done-count    { background: #dcfce7; color: #15803d; }
+
+/* === Input Panel === */
+.input-panel {
+    display: flex;
+    gap: 10px;
+    margin-bottom: 6px;
+}
+
+#task-input {
+    flex: 1;
+    padding: 10px 14px;
+    border: 1.5px solid #d1d5db;
+    border-radius: var(--radius);
+    font-size: 0.95rem;
+    color: var(--text);
+    transition: border-color 0.2s;
+    font-family: inherit;
+}
+
+#task-input:focus {
+    outline: none;
+    border-color: var(--primary);
+}
+
+#add-btn {
+    padding: 10px 22px;
+    background: var(--primary);
+    color: white;
+    border: none;
+    border-radius: var(--radius);
+    font-size: 0.95rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background 0.2s, transform 0.1s;
+    white-space: nowrap;
+}
+
+#add-btn:hover  { background: #4338ca; }
+#add-btn:active { transform: scale(0.97); }
+
+/* === Error Message === */
+.error-msg {
+    display: none;
+    color: var(--danger);
+    font-size: 0.82rem;
+    margin-bottom: 10px;
+}
+
+/* === Task List === */
+#task-list {
+    list-style: none;
+    margin-top: 18px;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+/* === Task Item === */
+.task-item {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    background: #f9fafb;
+    border: 1.5px solid #e5e7eb;
+    border-radius: var(--radius);
+    padding: 12px 14px;
+    transition: opacity 0.3s, transform 0.3s;
+    animation: fadeIn 0.3s ease;
+}
+
+/* Completed task styling */
+.task-item.done {
+    opacity: 0.6;
+}
+
+.task-item.done .task-text {
+    text-decoration: line-through;
+    color: var(--muted);
+}
+
+/* Checkbox */
+.task-checkbox {
+    width: 17px;
+    height: 17px;
+    cursor: pointer;
+    accent-color: var(--primary);
+    flex-shrink: 0;
+}
+
+/* Task text */
+.task-text {
+    flex: 1;
+    font-size: 0.97rem;
+    word-break: break-word;
+}
+
+/* Edit input (shown during edit mode) */
+.edit-input {
+    flex: 1;
+    padding: 6px 10px;
+    border: 1.5px solid var(--primary);
+    border-radius: 6px;
+    font-size: 0.95rem;
+    font-family: inherit;
+}
+
+.edit-input:focus { outline: none; }
+
+/* === Action Buttons === */
+.btn-edit, .btn-delete, .btn-save, .btn-cancel {
+    padding: 5px 12px;
+    border: none;
+    border-radius: 6px;
+    font-size: 0.82rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background 0.2s;
+    flex-shrink: 0;
+}
+
+.btn-edit   { background: #e0e7ff; color: var(--primary); }
+.btn-delete { background: #fee2e2; color: var(--danger);  }
+.btn-save   { background: #dcfce7; color: var(--success); }
+.btn-cancel { background: #f3f4f6; color: var(--muted);   }
+
+.btn-edit:hover   { background: #c7d2fe; }
+.btn-delete:hover { background: #fecaca; }
+.btn-save:hover   { background: #bbf7d0; }
+.btn-cancel:hover { background: #e5e7eb; }
+
+/* Slide-out on delete */
+.task-item.removing {
+    opacity: 0;
+    transform: translateX(30px);
+    pointer-events: none;
+}
+
+/* === Animation === */
+@keyframes fadeIn {
+    from { opacity: 0; transform: translateY(-8px); }
+    to   { opacity: 1; transform: translateY(0); }
+}
+
+/* === Responsive === */
+@media (max-width: 500px) {
+    .container { padding: 22px 14px; }
+    h1 { font-size: 1.4rem; }
+    .input-panel { flex-direction: column; }
+    #add-btn { width: 100%; }
+    .counter { flex-direction: column; }
+}

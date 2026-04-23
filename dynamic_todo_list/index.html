@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <!--
+        Project Title : Dynamic To-Do List
+        Name         : Naman
+        Date         : 2026-04-23
+        Experiment   : 4
+    -->
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dynamic To-Do List</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <div class="container">
+
+        <!-- Header -->
+        <h1>📝 Dynamic To-Do List</h1>
+        <p class="description">
+            A simple and interactive to-do list app where you can add, edit,
+            delete, and track completion of your daily tasks.
+        </p>
+
+        <!-- Task Counter (Bonus Task 6) -->
+        <div class="counter">
+            <span id="total-count">Total: 0</span>
+            <span id="pending-count">Pending: 0</span>
+            <span id="done-count">Completed: 0</span>
+        </div>
+
+        <!-- Input Panel -->
+        <div class="input-panel">
+            <input type="text" id="task-input" placeholder="Enter a new task..." />
+            <button id="add-btn" onclick="addTask()">Add Task</button>
+        </div>
+        <span class="error-msg" id="error-msg">⚠️ Task cannot be empty!</span>
+
+        <!-- Task List -->
+        <ul id="task-list"></ul>
+
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
